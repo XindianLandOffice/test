@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: animal-rescue-v52
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /health
+    envVars:
+      - key: HOST_PIN
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: ARCHIVE_MODE
+        value: local
